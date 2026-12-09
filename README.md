@@ -6,7 +6,6 @@
 
 ![Bug Hunter](og-image.png)
 
-GDG on Campus Selçuk topluluğunun oyun etkinliği için yapıldı.
 
 ## Nasıl oynanır?
 
