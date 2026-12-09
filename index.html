@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bug Hunter</title>
+  <meta name="claude:search"
+    content="Bug Hunter, tarayıcıda oynanan bir kod hatası bulma oyunudur. Oyuncu kolay, orta veya zor seviyeyi seçer, ekrana gelen kısa Python kodlarında süre bitmeden hatalı satıra tıklar ve her sorudan sonra hatanın açıklamasını okur. Koyu bir kod editörü penceresi, uğur böceği maskotu, can, süre çubuğu, kombo puanı, doğru ve yanlış cevaba göre ses ve animasyonlar, süre azalınca kırmızıya dönen gergin bir tema, emojili tur özeti ve Google girişiyle haftalık ve tüm zamanların sıralama tablosu vardır. Kod hata ayıklama bulmacası ve programlama quiz oyunu olarak da bilinir.">
+  <meta name="description"
+    content="Kısa Python kodlarındaki hatalı satırı süre bitmeden bul. Kolay, orta ve zor seviyeli, tarayıcıda oynanan bir hata ayıklama oyunu.">
+  <meta name="author" content="Egemen Turudioğlu">
+  <meta name="theme-color" content="#e8402c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Bug Hunter · Hatayı bul, böceği yakala">
+  <meta property="og:description"
+    content="Kısa Python kodlarındaki hatalı satırı süre bitmeden bul. Kolay, orta ve zor seviyeler.">
+  <meta property="og:url" content="https://segemens.github.io/bug-hunter/">
+  <meta property="og:image" content="https://segemens.github.io/bug-hunter/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bug Hunter · Hatayı bul, böceği yakala">
+  <meta name="twitter:description" content="Kısa Python kodlarındaki hatalı satırı süre bitmeden bul.">
+  <meta name="twitter:image" content="https://segemens.github.io/bug-hunter/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header class="top">
+      <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true">
+          <use href="#bug" />
+        </svg><span class="bt">Bug Hunter</span></div>
+      <div class="right">
+        <div class="hud" id="hud" hidden><span id="hLevel"></span><span class="lives" id="hLives"
+            aria-label="Kalan can"></span><span id="hScore">0 puan</span></div>
+        <button class="mute" id="mute" aria-label="Sesi kapat" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+            <path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" />
+            <path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <radialGradient id="shell" cx="35%" cy="30%" r="80%">
+          <stop offset="0" stop-color="#ff7a5c" />
+          <stop offset=".55" stop-color="#e8402c" />
+          <stop offset="1" stop-color="#a81e14" />
+        </radialGradient>
+        <g id="bug">
+          <g stroke="#1c1a21" stroke-width="5" stroke-linecap="round" fill="none">
+            <path d="M30 45 L14 38M28 60 L11 62M32 74 L18 86M70 45 L86 38M72 60 L89 62M68 74 L82 86" />
+            <path d="M42 18 Q36 6 28 6M58 18 Q64 6 72 6" />
+          </g>
+          <circle cx="50" cy="25" r="14" fill="#1c1a21" />
+          <ellipse cx="50" cy="60" rx="30" ry="33" fill="url(#shell)" />
+          <path d="M50 28 V93" stroke="#1c1a21" stroke-width="3" />
+          <g fill="#1c1a21">
+            <circle cx="37" cy="48" r="6" />
+            <circle cx="63" cy="48" r="6" />
+            <circle cx="34" cy="68" r="5" />
+            <circle cx="66" cy="68" r="5" />
+            <circle cx="44" cy="83" r="4" />
+            <circle cx="56" cy="83" r="4" />
+          </g>
+          <ellipse cx="38" cy="38" rx="7" ry="4" fill="#fff" opacity=".45" transform="rotate(-30 38 38)" />
+          <circle cx="44" cy="22" r="3" fill="#fff" />
+          <circle cx="56" cy="22" r="3" fill="#fff" />
+        </g>
+      </defs>
+    </svg>
+
+    <!-- BAŞLANGIÇ -->
+    <section id="start">
+      <div class="hero">
+        <div>
+          <h1>Hatayı bul, böceği yakala</h1>
+          <p>Her ekranda kısa bir Python kodu var ve içinde tam olarak bir hata saklanıyor. Süre bitmeden hatalı satıra
+            tıkla.</p>
+        </div>
+        <div class="mascot" aria-hidden="true">
+          <div class="glass"></div><svg viewBox="0 0 100 100">
+            <use href="#bug" />
+          </svg>
+          <div class="handle"></div>
+        </div>
+      </div>
+      <div class="acct" id="acct" aria-live="polite"></div>
+      <h2 style="font-size:22px;margin-bottom:14px">Zorluk seç</h2>
+      <div class="levels" id="levels"></div>
+      <button class="btn ghost boardbtn" id="openBoard">Sıralamayı gör</button>
+      <p class="rules"><b>Kurallar:</b> Her turda 8 soru ve 3 canın var. Yanlış satıra tıklarsan ya da süre biterse bir
+        can gider. Erken bulursan bonus puan alırsın, arka arkaya doğru cevaplar kombo çarpanını büyütür. İpucu: 1–9
+        tuşlarıyla da satır seçebilirsin.</p>
+    </section>
+
+    <!-- OYUN -->
+    <section id="play" hidden>
+      <div class="qhead">
+        <h2 id="qTitle"></h2><span class="hurry" aria-hidden="true">Süre bitiyor!</span><span class="combo"
+          id="combo"></span>
+      </div>
+      <div class="editor" id="editor">
+        <div class="bar"><i></i><i></i><i></i><span id="fname">hata.py</span><span class="secs" id="secs"></span></div>
+        <div class="timer">
+          <div id="tbar"></div>
+        </div>
+        <div class="code" id="code" role="group" aria-label="Kod satırları"></div>
+      </div>
+      <div class="fb" id="fb" hidden aria-live="polite">
+        <div class="txt">
+          <h3 id="fbTitle"></h3>
+          <p id="fbText"></p>
+        </div>
+        <button class="btn" id="next">Sonraki</button>
+      </div>
+    </section>
+
+    <!-- BİTİŞ -->
+    <section id="end" class="end" hidden>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <use href="#bug" />
+      </svg>
+      <h2 id="eTitle"></h2>
+      <div class="big" id="eScore"></div>
+      <p class="sub" id="eSub"></p>
+      <div class="share" id="eShare"></div>
+      <div class="lb" id="lb" aria-live="polite"></div>
+      <div class="acts">
+        <button class="btn" id="again">Tekrar oyna</button>
+        <button class="btn ghost" id="menu">Seviye değiştir</button>
+      </div>
+    </section>
+
+    <!-- SIRALAMA -->
+    <section id="board" hidden>
+      <div class="bhead">
+        <h2>Sıralama</h2><button class="btn ghost" id="closeBoard">Geri dön</button>
+      </div>
+      <div class="tabs" id="bLevels" role="tablist" aria-label="Seviye">
+        <button role="tab" data-s="kolay">Kolay</button><button role="tab" data-s="orta">Orta</button><button role="tab"
+          data-s="zor">Zor</button>
+      </div>
+      <div class="tabs small" id="bPeriods" role="tablist" aria-label="Dönem">
+        <button role="tab" data-d="hafta">Bu hafta</button><button role="tab" data-d="tum">Tüm zamanlar</button>
+      </div>
+      <div id="bBody" class="bbody"></div>
+      <p class="me" id="bMe"></p>
+    </section>
+  </div>
+
+  <script type="module" src="siralama.js" id="srScript"></script>
+  <script src="oyun.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,804 @@
+{
+  "kolay": [
+    {
+      "kod": [
+        "def selamla(isim)",
+        "    print(\"Merhaba \" + isim)",
+        "",
+        "selamla(\"Ayşe\")"
+      ],
+      "hata": 0,
+      "aciklama": "Fonksiyon tanımının sonunda iki nokta eksik: def selamla(isim): olmalı."
+    },
+    {
+      "kod": [
+        "sayilar = [1, 2, 3]",
+        "for s in sayilar:",
+        "print(s * 2)"
+      ],
+      "hata": 2,
+      "aciklama": "Döngünün gövdesi girintili olmalı. print satırı 4 boşluk içeride yazılmalı."
+    },
+    {
+      "kod": [
+        "isim = \"Ali\"",
+        "mesaj = \"Merhaba \" + isim",
+        "print(mesaj.upper()"
+      ],
+      "hata": 2,
+      "aciklama": "print'in parantezi kapanmamış: print(mesaj.upper()) olmalı."
+    },
+    {
+      "kod": [
+        "x = 10",
+        "if x = 10:",
+        "    print(\"x on\")"
+      ],
+      "hata": 1,
+      "aciklama": "Karşılaştırma için == kullanılır; tek = atama operatörüdür ve if içinde SyntaxError verir."
+    },
+    {
+      "kod": [
+        "meyveler = [\"elma\", \"armut\", \"muz\"]",
+        "print(\"İlk:\", meyveler[0])",
+        "print(\"Son:\", meyveler[3])"
+      ],
+      "hata": 2,
+      "aciklama": "İndeksler 0'dan başlar; 3 elemanlı listede son eleman meyveler[2] ya da meyveler[-1]'dir. [3] IndexError verir."
+    },
+    {
+      "kod": [
+        "isim = \"Can\"",
+        "yas = 20",
+        "print(isim + \" \" + yas + \" yaşında\")"
+      ],
+      "hata": 2,
+      "aciklama": "Metin ile sayı + ile birleştirilemez (TypeError). str(yas) ya da f-string kullanılmalı: f\"{isim} {yas} yaşında\"."
+    },
+    {
+      "kod": [
+        "def kare(n):",
+        "    sonuc = n * n",
+        "    return sounc",
+        "",
+        "print(kare(4))"
+      ],
+      "hata": 2,
+      "aciklama": "Yazım hatası: değişkenin adı sonuc, sounc değil. Python NameError verir."
+    },
+    {
+      "kod": [
+        "sayi = 7",
+        "if sayi % 2 == 0:",
+        "    print(\"çift\")",
+        "else if sayi % 2 == 1:",
+        "    print(\"tek\")"
+      ],
+      "hata": 3,
+      "aciklama": "Python'da \"else if\" yoktur; elif kullanılır."
+    },
+    {
+      "kod": [
+        "liste = [3, 1, 2]",
+        "liste.sort()",
+        "print(liste.lenght)"
+      ],
+      "hata": 2,
+      "aciklama": "Listelerin uzunluk özelliği yoktur; uzunluk len(liste) ile alınır."
+    },
+    {
+      "kod": [
+        "toplam = 0",
+        "for i in range(5):",
+        "    toplam += i",
+        "print(\"Toplam:\", Toplam)"
+      ],
+      "hata": 3,
+      "aciklama": "Python büyük/küçük harf duyarlıdır: Toplam ile toplam farklı isimlerdir, NameError oluşur."
+    },
+    {
+      "kod": [
+        "ogrenci = {\"ad\": \"Ece\", \"yas\": 21}",
+        "print(ogrenci[\"ad\"])",
+        "print(ogrenci[\"soyad\"])"
+      ],
+      "hata": 2,
+      "aciklama": "Sözlükte \"soyad\" anahtarı yok, KeyError verir. Emin değilsen ogrenci.get(\"soyad\") kullan."
+    },
+    {
+      "kod": [
+        "mesaj = 'Merhaba\"",
+        "print(mesaj)"
+      ],
+      "hata": 0,
+      "aciklama": "Metin tek tırnakla açılıp çift tırnakla kapatılmış. Açılış ve kapanış tırnağı aynı olmalı: 'Merhaba' ya da \"Merhaba\"."
+    },
+    {
+      "kod": [
+        "renkler = [\"kırmızı\" \"mavi\", \"yeşil\"]",
+        "print(len(renkler))  # 3 bekleniyor"
+      ],
+      "hata": 0,
+      "aciklama": "\"kırmızı\" ile \"mavi\" arasında virgül eksik. Python yan yana iki metni tek metin olarak birleştirir, liste 2 elemanlı olur."
+    },
+    {
+      "kod": [
+        "yas = 20",
+        "if yas => 18:",
+        "    print(\"Reşitsin\")"
+      ],
+      "hata": 1,
+      "aciklama": "\"Büyük eşittir\" operatörü >= şeklinde yazılır; => Python'da geçersizdir."
+    },
+    {
+      "kod": [
+        "isim = \"Deniz\"",
+        "print \"Merhaba\", isim"
+      ],
+      "hata": 1,
+      "aciklama": "Python 3'te print bir fonksiyondur ve parantez ister: print(\"Merhaba\", isim)."
+    },
+    {
+      "kod": [
+        "liste = [1, 2]",
+        "liste.add(3)",
+        "print(liste)"
+      ],
+      "hata": 1,
+      "aciklama": "Listelerin add metodu yoktur (add kümeler içindir). Listeye eleman eklemek için liste.append(3) kullanılır."
+    },
+    {
+      "kod": [
+        "kelime = \"kedi\"",
+        "kelime[0] = \"K\"",
+        "print(kelime)"
+      ],
+      "hata": 1,
+      "aciklama": "Metinler değiştirilemez (immutable), tek bir harfi atamayla değiştiremezsin. Yeni metin oluştur: kelime = \"K\" + kelime[1:]."
+    },
+    {
+      "kod": [
+        "sehir = Konya",
+        "print(\"Şehir:\", sehir)"
+      ],
+      "hata": 0,
+      "aciklama": "Konya tırnak içinde değil, bu yüzden Python onu bir değişken adı sanıyor ve NameError veriyor. sehir = \"Konya\" olmalı."
+    },
+    {
+      "kod": [
+        "ogrenci = {\"ad\": \"Ece\"}",
+        "print(ogrenci.ad)"
+      ],
+      "hata": 1,
+      "aciklama": "Sözlük değerlerine nokta ile erişilmez. ogrenci[\"ad\"] yazılmalı."
+    },
+    {
+      "kod": [
+        "sayi = 12345",
+        "print(len(sayi))  # basamak sayısı bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "Tam sayıların uzunluğu olmaz, len() TypeError verir. Önce metne çevir: len(str(sayi))."
+    },
+    {
+      "kod": [
+        "devam = true",
+        "while devam:",
+        "    devam = False"
+      ],
+      "hata": 0,
+      "aciklama": "Python'da mantıksal değerler büyük harfle başlar: True ve False. true tanımsız bir isimdir."
+    },
+    {
+      "kod": [
+        "puan = 75",
+        "if puan >= 50:",
+        "    print(\"Geçti\")",
+        "else:",
+        "    print(\"Kaldı\")",
+        "elif puan >= 90:",
+        "    print(\"Pekiyi\")"
+      ],
+      "hata": 5,
+      "aciklama": "elif, else'ten sonra gelemez. else her zaman zincirin en sonunda olmalı; ayrıca 90 kontrolü 50'den önce yapılmalı."
+    },
+    {
+      "kod": [
+        "sayilar = [1, 2, 3",
+        "print(sum(sayilar))"
+      ],
+      "hata": 0,
+      "aciklama": "Köşeli parantez kapatılmamış: sayilar = [1, 2, 3] olmalı."
+    },
+    {
+      "kod": [
+        "class = \"10-A\"",
+        "print(class)"
+      ],
+      "hata": 0,
+      "aciklama": "class Python'un ayrılmış bir anahtar kelimesidir, değişken adı olarak kullanılamaz. sinif gibi başka bir ad seç."
+    },
+    {
+      "kod": [
+        "toplam = 42",
+        "print(f\"Toplam: {toplam\")"
+      ],
+      "hata": 1,
+      "aciklama": "f-string içindeki süslü parantez kapanmamış: f\"Toplam: {toplam}\" olmalı."
+    }
+  ],
+  "orta": [
+    {
+      "kod": [
+        "def ortalama(liste):",
+        "    toplam = 0",
+        "    for i in range(1, len(liste)):",
+        "        toplam += liste[i]",
+        "    return toplam / len(liste)"
+      ],
+      "hata": 2,
+      "aciklama": "range(1, ...) ilk elemanı (indeks 0) atlıyor. range(len(liste)) olmalı ya da doğrudan sum(liste) kullanılmalı."
+    },
+    {
+      "kod": [
+        "def en_buyuk(liste):",
+        "    enb = 0",
+        "    for x in liste:",
+        "        if x > enb:",
+        "            enb = x",
+        "    return enb",
+        "",
+        "print(en_buyuk([-5, -2, -9]))"
+      ],
+      "hata": 1,
+      "aciklama": "Başlangıç değeri 0 olunca tüm sayılar negatifse sonuç yanlışlıkla 0 çıkar. enb = liste[0] ile başlanmalı."
+    },
+    {
+      "kod": [
+        "def faktoriyel(n):",
+        "    sonuc = 0",
+        "    for i in range(1, n + 1):",
+        "        sonuc *= i",
+        "    return sonuc"
+      ],
+      "hata": 1,
+      "aciklama": "Çarpım 0'dan başlarsa sonuç hep 0 olur. Çarpma için başlangıç değeri 1 olmalı."
+    },
+    {
+      "kod": [
+        "def cift_say(liste):",
+        "    sayac = 0",
+        "    for x in liste:",
+        "        if x % 2 == 1:",
+        "            sayac += 1",
+        "    return sayac"
+      ],
+      "hata": 3,
+      "aciklama": "Bu koşul tek sayıları sayıyor. Çift sayılar için x % 2 == 0 olmalı."
+    },
+    {
+      "kod": [
+        "def ters(metin):",
+        "    sonuc = \"\"",
+        "    for i in range(len(metin), 0, -1):",
+        "        sonuc += metin[i]",
+        "    return sonuc"
+      ],
+      "hata": 2,
+      "aciklama": "metin[len(metin)] IndexError verir ve indeks 0 hiç okunmaz. range(len(metin) - 1, -1, -1) olmalı (ya da metin[::-1])."
+    },
+    {
+      "kod": [
+        "def asal_mi(n):",
+        "    if n < 2:",
+        "        return False",
+        "    for i in range(2, n):",
+        "        if n % i == 0:",
+        "            return True",
+        "    return True"
+      ],
+      "hata": 5,
+      "aciklama": "Bir bölen bulunduysa sayı asal değildir; burada return False olmalı."
+    },
+    {
+      "kod": [
+        "def ara(liste, hedef):",
+        "    sol, sag = 0, len(liste) - 1",
+        "    while sol < sag:",
+        "        orta = (sol + sag) // 2",
+        "        if liste[orta] == hedef: return orta",
+        "        elif liste[orta] < hedef: sol = orta + 1",
+        "        else: sag = orta - 1",
+        "    return -1"
+      ],
+      "hata": 2,
+      "aciklama": "sol == sag olduğunda kalan tek eleman hiç kontrol edilmiyor (ör. ara([5], 5) → -1). Koşul sol <= sag olmalı."
+    },
+    {
+      "kod": [
+        "i = 0",
+        "while i < 10:",
+        "    print(i)",
+        "i += 1"
+      ],
+      "hata": 3,
+      "aciklama": "i += 1 döngünün dışında kaldığı için i hiç artmıyor ve sonsuz döngü oluşuyor. Satır girintili olmalı."
+    },
+    {
+      "kod": [
+        "def indirimli(fiyat, yuzde):",
+        "    indirim = fiyat * yuzde",
+        "    return fiyat - indirim",
+        "",
+        "print(indirimli(200, 20))  # 160 bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "Yüzde 100'e bölünmeli: fiyat * yuzde / 100. Aksi halde indirim 4000 olur."
+    },
+    {
+      "kod": [
+        "def harf_notu(puan):",
+        "    if puan >= 50:",
+        "        return \"C\"",
+        "    elif puan >= 70:",
+        "        return \"B\"",
+        "    elif puan >= 85:",
+        "        return \"A\"",
+        "    return \"F\""
+      ],
+      "hata": 1,
+      "aciklama": "İlk koşul 50 ve üstünü yakaladığı için B ve A'ya hiç ulaşılmaz. Koşullar büyükten küçüğe sıralanmalı (önce >= 85)."
+    },
+    {
+      "kod": [
+        "def topla(liste):",
+        "    toplam = 0",
+        "    for x in liste:",
+        "        toplam += x",
+        "        return toplam"
+      ],
+      "hata": 4,
+      "aciklama": "return döngünün içinde olduğu için fonksiyon ilk elemandan sonra çıkıyor. return bir girinti dışarıda olmalı."
+    },
+    {
+      "kod": [
+        "def topla_1_n(n):",
+        "    toplam = 0",
+        "    for i in range(n):",
+        "        toplam += i",
+        "    return toplam",
+        "",
+        "print(topla_1_n(5))  # 15 bekleniyor"
+      ],
+      "hata": 2,
+      "aciklama": "range(n) 0'dan n-1'e kadar sayar, yani 5 hiç eklenmez ve sonuç 10 çıkar. range(1, n + 1) olmalı."
+    },
+    {
+      "kod": [
+        "def kareler_toplami(liste):",
+        "    for x in liste:",
+        "        toplam = 0",
+        "        toplam += x * x",
+        "    return toplam",
+        "",
+        "print(kareler_toplami([1, 2, 3]))  # 14 bekleniyor"
+      ],
+      "hata": 2,
+      "aciklama": "toplam döngünün içinde her turda sıfırlanıyor, sadece son elemanın karesi kalıyor (9). toplam = 0 döngüden önce yazılmalı."
+    },
+    {
+      "kod": [
+        "def en_buyuk_indeks(liste):",
+        "    enb = 0",
+        "    for i in range(len(liste)):",
+        "        if liste[i] > enb:",
+        "            enb = i",
+        "    return enb",
+        "",
+        "print(en_buyuk_indeks([7, 30, 5]))  # 1 bekleniyor"
+      ],
+      "hata": 3,
+      "aciklama": "Eleman değeri bir indeksle karşılaştırılıyor. Doğrusu, şimdiye kadarki en büyük elemanla karşılaştırmak: liste[i] > liste[enb]."
+    },
+    {
+      "kod": [
+        "def palindrom_mu(metin):",
+        "    return metin == metin[::1]",
+        "",
+        "print(palindrom_mu(\"kayak\"))  # True",
+        "print(palindrom_mu(\"kitap\"))  # False bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "[::1] metni olduğu gibi kopyalar, bu yüzden her kelime palindrom çıkar. Ters çevirmek için [::-1] kullanılır."
+    },
+    {
+      "kod": [
+        "def artik_yil(y):",
+        "    return y % 4 == 0 and y % 100 != 0 or y % 40 == 0",
+        "",
+        "print(artik_yil(1800))  # False bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "Kural 400'e bölünebilmedir, 40 değil. 1800 yılı 40'a bölündüğü için yanlışlıkla artık yıl sayılıyor; oysa 100'e bölünüp 400'e bölünmediği için artık yıl değildir."
+    },
+    {
+      "kod": [
+        "sayi = 3",
+        "while sayi > 0:",
+        "    print(sayi)",
+        "    sayi += 1"
+      ],
+      "hata": 3,
+      "aciklama": "Geri sayım yapılması gerekirken sayı artırılıyor, koşul hiç yanlış olmuyor ve sonsuz döngü oluşuyor. sayi -= 1 olmalı."
+    },
+    {
+      "kod": [
+        "def ortalama(a, b):",
+        "    return a + b / 2",
+        "",
+        "print(ortalama(4, 6))  # 5 bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "İşlem önceliği: bölme toplamadan önce yapılır, sonuç 4 + 3 = 7 olur. Toplamı parantez içine al: (a + b) / 2."
+    },
+    {
+      "kod": [
+        "cumle = \"Python çok eğlenceli\"",
+        "kelimeler = cumle.split(\",\")",
+        "print(len(kelimeler))  # 3 bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "Cümlede virgül yok, bu yüzden split(\",\") tek parça döner. Boşluklara göre bölmek için split() kullanılır."
+    },
+    {
+      "kod": [
+        "def harf_say(metin):",
+        "    sayac = {}",
+        "    for h in metin:",
+        "        sayac[h] = 1",
+        "    return sayac",
+        "",
+        "print(harf_say(\"ana\"))  # {'a': 2, 'n': 1} bekleniyor"
+      ],
+      "hata": 3,
+      "aciklama": "Her harf için sayaç 1'e eşitleniyor, hiç artmıyor. sayac[h] = sayac.get(h, 0) + 1 olmalı."
+    },
+    {
+      "kod": [
+        "def bas_harfler(isim):",
+        "    parcalar = isim.split()",
+        "    return \"\".join(p[1] for p in parcalar)",
+        "",
+        "print(bas_harfler(\"Ada Lovelace\"))  # AL bekleniyor"
+      ],
+      "hata": 2,
+      "aciklama": "İndeksler 0'dan başlar; p[1] her kelimenin ikinci harfini alır. Baş harf için p[0] olmalı."
+    },
+    {
+      "kod": [
+        "a = [1, 2]",
+        "a.append([3, 4])",
+        "print(len(a))  # 4 bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "append listeyi tek bir eleman olarak ekler: [1, 2, [3, 4]]. Elemanları tek tek eklemek için extend kullanılır."
+    },
+    {
+      "kod": [
+        "def c_to_f(c):",
+        "    return c * 9 / 5 - 32",
+        "",
+        "print(c_to_f(100))  # 212 bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "Celsius'tan Fahrenheit'a çevirirken 32 eklenir, çıkarılmaz: F = C × 9/5 + 32."
+    },
+    {
+      "kod": [
+        "def basamak_topla(n):",
+        "    toplam = 0",
+        "    while n > 0:",
+        "        toplam += n % 10",
+        "        n = n / 10",
+        "    return toplam",
+        "",
+        "print(basamak_topla(123))  # 6 bekleniyor"
+      ],
+      "hata": 4,
+      "aciklama": "/ ondalıklı bölme yapar (12.3, 1.23 …), sayı hiç tam olarak sıfıra inmez ve toplama kesirler karışır. Tam bölme için // kullanılmalı."
+    },
+    {
+      "kod": [
+        "def gecti_mi(not_):",
+        "    if not_ > 50:",
+        "        return True",
+        "    return False",
+        "",
+        "print(gecti_mi(50))  # 50 geçer not, True bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "50 de geçer not olduğu için sınır dahil edilmeli: not_ >= 50."
+    },
+    {
+      "kod": [
+        "def ters_cevir(liste):",
+        "    yeni = []",
+        "    for x in liste:",
+        "        yeni.insert(0, x)",
+        "    return liste",
+        "",
+        "print(ters_cevir([1, 2, 3]))  # [3, 2, 1] bekleniyor"
+      ],
+      "hata": 4,
+      "aciklama": "Ters çevrilmiş liste yeni içinde hazırlanıyor ama fonksiyon orijinal listeyi döndürüyor. return yeni olmalı."
+    }
+  ],
+  "zor": [
+    {
+      "kod": [
+        "def ekle(oge, liste=[]):",
+        "    liste.append(oge)",
+        "    return liste",
+        "",
+        "print(ekle(1))",
+        "print(ekle(2))  # [2] bekleniyor"
+      ],
+      "hata": 0,
+      "aciklama": "Varsayılan değer bir kez oluşturulur ve çağrılar arasında paylaşılır; ikinci çağrı [1, 2] döner. liste=None verip içeride yeni liste oluşturulmalı."
+    },
+    {
+      "kod": [
+        "toplam = 0.1 + 0.2",
+        "if toplam == 0.3:",
+        "    print(\"Eşit\")",
+        "else:",
+        "    print(\"Eşit değil\")"
+      ],
+      "hata": 1,
+      "aciklama": "Ondalıklı sayılar ikilik tabanda tam temsil edilemez; 0.1 + 0.2 = 0.30000000000000004. math.isclose(toplam, 0.3) kullanılmalı."
+    },
+    {
+      "kod": [
+        "sayilar = [1, 2, 2, 3, 4]",
+        "for s in sayilar:",
+        "    if s % 2 == 0:",
+        "        sayilar.remove(s)",
+        "print(sayilar)  # [1, 3] bekleniyor"
+      ],
+      "hata": 3,
+      "aciklama": "Üzerinde dönülen liste döngü içinde değiştiriliyor; elemanlar kayıyor ve bazıları atlanıyor, çıktı [1, 2, 3] olur. Yeni liste kurulmalı: [s for s in sayilar if s % 2]."
+    },
+    {
+      "kod": [
+        "izgara = [[0] * 3] * 3",
+        "izgara[0][0] = 1",
+        "print(izgara)  # yalnızca ilk satır değişmeli"
+      ],
+      "hata": 0,
+      "aciklama": "* 3 aynı iç listeye üç referans üretir; bir hücre değişince üç satır birden değişir. [[0] * 3 for _ in range(3)] kullanılmalı."
+    },
+    {
+      "kod": [
+        "fonksiyonlar = []",
+        "for i in range(3):",
+        "    fonksiyonlar.append(lambda: i)",
+        "",
+        "print([f() for f in fonksiyonlar])  # [0, 1, 2] bekleniyor"
+      ],
+      "hata": 2,
+      "aciklama": "lambda i'nin değerini değil kendisini yakalar; hepsi döngü bitince 2 görür ve [2, 2, 2] çıkar. lambda i=i: i yazılmalı."
+    },
+    {
+      "kod": [
+        "a = \"merhaba dünya\"",
+        "b = \" \".join([\"merhaba\", \"dünya\"])",
+        "if a is b:",
+        "    print(\"Aynı\")"
+      ],
+      "hata": 2,
+      "aciklama": "is iki nesnenin aynı nesne olup olmadığına bakar, değerlerin eşitliğine değil. Metin karşılaştırmada == kullanılmalı."
+    },
+    {
+      "kod": [
+        "orijinal = [[1, 2], [3, 4]]",
+        "kopya = orijinal.copy()",
+        "kopya[0].append(99)",
+        "print(orijinal)  # değişmemesi bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": ".copy() sığ kopyadır; iç listeler hâlâ ortak. copy.deepcopy(orijinal) kullanılmalı."
+    },
+    {
+      "kod": [
+        "sayac = 0",
+        "",
+        "def artir():",
+        "    sayac += 1",
+        "",
+        "artir()"
+      ],
+      "hata": 3,
+      "aciklama": "Fonksiyon içinde atama yapılan isim yerel sayılır; okunmadan artırılamaz (UnboundLocalError). global sayac bildirilmeli ya da değer parametre olarak verilip döndürülmeli."
+    },
+    {
+      "kod": [
+        "def yuvarla(x):",
+        "    return round(x)",
+        "",
+        "print(yuvarla(2.5))  # 3 bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "Python'un round'u \"bankacı yuvarlaması\" yapar: 2.5 → 2 (en yakın çift). Yukarı yuvarlamak için math.floor(x + 0.5) ya da decimal modülü kullanılmalı."
+    },
+    {
+      "kod": [
+        "kareler = (x * x for x in range(4))",
+        "print(sum(kareler))",
+        "print(max(kareler))  # 9 bekleniyor"
+      ],
+      "hata": 0,
+      "aciklama": "Üreteç (generator) tek kullanımlıktır; sum onu tüketir, max boş üreteçte ValueError verir. Liste kullanılmalı: [x * x for x in range(4)]."
+    },
+    {
+      "kod": [
+        "renkler = (\"kırmızı\")",
+        "for r in renkler:",
+        "    print(r)  # tek satırda \"kırmızı\" bekleniyor"
+      ],
+      "hata": 0,
+      "aciklama": "Parantez tek başına demet (tuple) oluşturmaz; (\"kırmızı\") sadece bir metindir ve döngü harf harf döner. Tek elemanlı demet için virgül gerekir: (\"kırmızı\",)."
+    },
+    {
+      "kod": [
+        "sayilar = [3, 1, 2]",
+        "sirali = sayilar.sort()",
+        "print(sirali[0])  # 1 bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": ".sort() listeyi yerinde sıralar ve None döndürür. Yeni sıralı liste için sorted(sayilar) kullanılmalı."
+    },
+    {
+      "kod": [
+        "x = 5",
+        "if x == 3 or 4:",
+        "    print(\"x 3 ya da 4\")  # yazılmaması bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "Bu ifade (x == 3) or 4 olarak okunur ve 4 her zaman doğru sayılır. x == 3 or x == 4 ya da x in (3, 4) yazılmalı."
+    },
+    {
+      "kod": [
+        "list = [1, 2, 3]",
+        "kopya = list((4, 5))",
+        "print(kopya)"
+      ],
+      "hata": 0,
+      "aciklama": "list adında bir değişken tanımlamak yerleşik list fonksiyonunun üzerine yazar; ikinci satırdaki list(...) artık çağrılamaz (TypeError). Yerleşik isimleri değişken adı olarak kullanma."
+    },
+    {
+      "kod": [
+        "isim = \"  Egemen  \"",
+        "isim.strip()",
+        "print(f\"[{isim}]\")  # [Egemen] bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "Metinler değiştirilemez; strip() yeni bir metin döndürür ama sonuç bir yere atanmamış. isim = isim.strip() olmalı."
+    },
+    {
+      "kod": [
+        "def yarisi(n):",
+        "    return n // 2",
+        "",
+        "print(yarisi(-7))  # -3 bekleniyor (sıfıra doğru)"
+      ],
+      "hata": 1,
+      "aciklama": "// aşağı (eksi sonsuza doğru) yuvarlar, -7 // 2 = -4 olur. Sıfıra doğru yuvarlamak için int(n / 2) kullanılmalı."
+    },
+    {
+      "kod": [
+        "try:",
+        "    sonuc = 10 / 0",
+        "except Exception:",
+        "    print(\"Genel hata\")",
+        "except ZeroDivisionError:",
+        "    print(\"Sıfıra bölme!\")  # bu yazılmalı"
+      ],
+      "hata": 2,
+      "aciklama": "except blokları sırayla denenir; Exception her hatayı yakaladığı için ZeroDivisionError bloğuna hiç sıra gelmez. Özel hata, genel olandan önce yazılmalı."
+    },
+    {
+      "kod": [
+        "a = [1, 2, 3]",
+        "b = a",
+        "b.append(4)",
+        "print(a)  # [1, 2, 3] bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "b = a yeni bir liste oluşturmaz, aynı listeye ikinci bir isim verir. b'ye ekleme a'yı da değiştirir. b = a.copy() ya da b = a[:] kullanılmalı."
+    },
+    {
+      "kod": [
+        "class Sepet:",
+        "    urunler = []",
+        "    def ekle(self, urun):",
+        "        self.urunler.append(urun)",
+        "",
+        "a, b = Sepet(), Sepet()",
+        "a.ekle(\"elma\")",
+        "print(b.urunler)  # [] bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "Sınıf gövdesinde tanımlanan liste tüm nesneler arasında paylaşılır. Her sepetin kendi listesi için __init__ içinde self.urunler = [] yazılmalı."
+    },
+    {
+      "kod": [
+        "class Kedi:",
+        "    def __int__(self, ad):",
+        "        self.ad = ad",
+        "",
+        "k = Kedi(\"Tekir\")"
+      ],
+      "hata": 1,
+      "aciklama": "Yazım hatası: yapıcı metodun adı __init__ olmalı. __int__ sıradan bir metot sayılır, bu yüzden Kedi(\"Tekir\") argüman kabul etmez."
+    },
+    {
+      "kod": [
+        "class Sayac:",
+        "    def __init__(self):",
+        "        self.deger = 0",
+        "    def artir():",
+        "        self.deger += 1",
+        "",
+        "s = Sayac()",
+        "s.artir()"
+      ],
+      "hata": 3,
+      "aciklama": "Örnek metotlarının ilk parametresi self olmalı: def artir(self):. Aksi halde s.artir() çağrısı TypeError verir."
+    },
+    {
+      "kod": [
+        "sayilar = [\"10\", \"9\", \"100\"]",
+        "print(max(sayilar))  # 100 bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "Metinler alfabetik karşılaştırılır; \"9\", \"100\"'den büyük sayılır. Sayısal karşılaştırma için max(sayilar, key=int) kullanılmalı."
+    },
+    {
+      "kod": [
+        "stok = {\"elma\": 3, \"armut\": 0}",
+        "if 3 in stok:",
+        "    print(\"3 adet olan ürün var\")  # yazılması bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "in bir sözlükte anahtarlara bakar, değerlere değil. Değerlerde aramak için 3 in stok.values() yazılmalı."
+    },
+    {
+      "kod": [
+        "def faktoriyel(n):",
+        "    return n * faktoriyel(n - 1)",
+        "",
+        "print(faktoriyel(5))"
+      ],
+      "hata": 1,
+      "aciklama": "Özyinelemenin durma koşulu yok; fonksiyon kendini sonsuza kadar çağırır ve RecursionError verir. Önce if n <= 1: return 1 eklenmeli."
+    },
+    {
+      "kod": [
+        "cevap = \"False\"",
+        "if bool(cevap):",
+        "    print(\"Evet seçildi\")  # yazılmaması bekleniyor"
+      ],
+      "hata": 1,
+      "aciklama": "bool() boş olmayan her metni True sayar, \"False\" metni bile. Metni doğrudan karşılaştırmak gerekir: cevap == \"True\"."
+    },
+    {
+      "kod": [
+        "gruplar = dict.fromkeys([\"a\", \"b\"], [])",
+        "gruplar[\"a\"].append(1)",
+        "print(gruplar[\"b\"])  # [] bekleniyor"
+      ],
+      "hata": 0,
+      "aciklama": "fromkeys tüm anahtarlara aynı liste nesnesini verir, birine eklenen hepsinde görünür. Her anahtara ayrı liste için {k: [] for k in [...]} kullanılmalı."
+    }
+  ]
+}

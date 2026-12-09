@@ -1,0 +1,60 @@
+rules_version = '2';
+
+// Bug Hunter · Firestore güvenlik kuralları
+// Firebase konsolu → Firestore Database → Rules sekmesine yapıştırıp "Publish" de.
+//
+// Puan tavanları oyun.js'deki ayarlardan hesaplanır (TUR = 8 soru, kombo en fazla ×2):
+//   soru başı en fazla = (taban + süre × 5) × 2
+//   tur başı en fazla  ≈ soru başı / 2 × (1 + 1.25 + 1.5 + 1.75 + 2 + 2 + 2 + 2)
+// oyun.js'de SEVIYE, TUR ya da puanlama değişirse buradaki tavanları da güncelle.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function girisli() { return request.auth != null; }
+    function gecerliNick(n) { return n is string && n.matches('^[A-Za-z0-9çğıöşüÇĞİÖŞÜ_-]{3,16}$'); }
+    function turTavani(s)  { return {'kolay': 3400, 'orta': 4750, 'zor': 6100}[s]; }
+    function soruTavani(s) { return {'kolay': 500,  'orta': 700,  'zor': 900}[s]; }
+
+    // Takma ad → sahibi. Bir hesap yalnızca bir kez, kendi oyuncu kaydıyla birlikte ad alabilir.
+    match /nickler/{nick} {
+      allow read: if true;
+      allow create: if girisli()
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && !exists(/databases/$(database)/documents/oyuncular/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/oyuncular/$(request.auth.uid)).data.nick == nick;
+      allow update, delete: if false;
+    }
+
+    // Hesap → takma ad. Bir kez yazılır, sonradan değiştirilemez.
+    match /oyuncular/{uid} {
+      allow read: if true;
+      allow create: if girisli() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nick', 'tarih'])
+        && gecerliNick(request.resource.data.nick)
+        && request.resource.data.tarih == request.time
+        && getAfter(/databases/$(database)/documents/nickler/$(request.resource.data.nick)).data.uid == uid;
+      allow update, delete: if false;
+    }
+
+    // Skorlar: herkes okur; herkes yalnızca kendi kaydına, yalnızca daha yüksek bir skorla yazar.
+    match /siralama/{donem}/{seviye}/{uid} {
+      allow read: if true;
+      allow create, update: if girisli() && request.auth.uid == uid
+        && (donem == 'tum' || donem.matches('^[0-9]{4}-H[0-9]{2}$'))
+        && seviye in ['kolay', 'orta', 'zor']
+        && request.resource.data.keys().hasOnly(['nick', 'puan', 'dogru', 'tarih'])
+        && request.resource.data.puan is int
+        && request.resource.data.dogru is int
+        && request.resource.data.dogru >= 1 && request.resource.data.dogru <= 8
+        && request.resource.data.puan > 0
+        && request.resource.data.puan <= turTavani(seviye)
+        && request.resource.data.puan <= request.resource.data.dogru * soruTavani(seviye)
+        && request.resource.data.tarih == request.time
+        && request.resource.data.nick == get(/databases/$(database)/documents/oyuncular/$(uid)).data.nick
+        && (resource == null || request.resource.data.puan > resource.data.puan);
+      allow delete: if false;
+    }
+  }
+}
