@@ -3,10 +3,10 @@ rules_version = '2';
 // Bug Hunter · Firestore güvenlik kuralları
 // Firebase konsolu → Firestore Database → Rules sekmesine yapıştırıp "Publish" de.
 //
-// Puan tavanları oyun.js'deki ayarlardan hesaplanır (TUR = 8 soru, kombo en fazla ×2):
+// Puan tavanları oyun.js'deki ayarlardan hesaplanır (TURDAKI_SORU_SAYISI = 8, EN_YUKSEK_KOMBO = 2):
 //   soru başı en fazla = (taban + süre × 5) × 2
 //   tur başı en fazla  ≈ soru başı / 2 × (1 + 1.25 + 1.5 + 1.75 + 2 + 2 + 2 + 2)
-// oyun.js'de SEVIYE, TUR ya da puanlama değişirse buradaki tavanları da güncelle.
+// oyun.js'de SEVIYELER, TURDAKI_SORU_SAYISI ya da puanlama ayarları değişirse buradaki tavanları da güncelle.
 
 service cloud.firestore {
   match /databases/{database}/documents {

@@ -111,12 +111,13 @@ Skorlar Firebase'de tutulur. Oyuncu başlangıç ekranındaki hesap kartından G
 
 `oyun.js` dosyasının başındaki değerlerle oyunu değiştirebilirsin:
 
-- `SEVIYE`: her seviyenin süresi, taban puanı ve açıklaması
-- `TUR`: bir turdaki soru sayısı (varsayılan `8`)
-- `CAN`: can sayısı (varsayılan `3`)
+- `SEVIYELER`: her seviyenin süresi, taban puanı ve açıklaması
+- `TURDAKI_SORU_SAYISI`: bir turdaki soru sayısı (varsayılan `8`)
+- `BASLANGIC_CANI`: can sayısı (varsayılan `3`)
 - `GIRIS_ZORUNLU`: oynamadan önce giriş şartı (varsayılan `false`)
-- `UYARI_ORAN`: uyarı temasının başladığı kalan süre oranı (varsayılan `0.4`)
-- `KRITIK_SN`: kırmızı alarmın başladığı saniye (varsayılan `6`)
+- `SANIYE_BASINA_BONUS`, `KOMBO_ARTISI`, `EN_YUKSEK_KOMBO`: puanlama (varsayılan `5`, `0.25`, `2`)
+- `UYARI_SURE_ORANI`: uyarı temasının başladığı kalan süre oranı (varsayılan `0.4`)
+- `KRITIK_SANIYE`: kırmızı alarmın başladığı saniye (varsayılan `6`)
 
 ## Yapımcı
 
