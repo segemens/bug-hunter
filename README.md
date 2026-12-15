@@ -27,10 +27,11 @@ Her turda **8 soru** ve **3 can** var. Yanlış satıra tıklamak ya da sürenin
 - Seviyeye göre ayrı soru havuzları, her turda karışık sıra
 - Erken bulana süre bonusu, art arda doğru cevaplara kombo çarpanı (×2'ye kadar)
 - Doğru ve yanlış cevaba göre animasyonlar ve sesler (Web Audio ile üretilir, ses dosyası yok)
-- Süre azaldıkça gerginleşen tema: önce turuncu uyarı, son 6 saniyede kırmızı alarm
+- Süre azaldıkça gerginleşen kod editörü: önce turuncu uyarı, son 6 saniyede kırmızı alarm
 - **Sıralama tablosu:** Google ile giriş, takma ad, seviye başına "Bu hafta" ve "Tüm zamanlar" tabloları (Firebase)
 - Seviye başına kişisel rekor, ses tercihi tarayıcıda saklanır
-- Telefon uyumlu, açık ve koyu tema desteği
+- "BugOS" tasarımı: oyun, hayali bir bilgisayarın masaüstünde açık bir pencere gibi görünür; görev çubuğunda kalan süre ve canlı saat
+- Telefon uyumlu, koyu tema
 - "Hareketi azalt" ayarı açık olan cihazlarda animasyonlar kapanır
 
 ## Proje yapısı

@@ -17,8 +17,9 @@
 //    9. Sıralama: bitiş ekranındaki kart
 //   10. Sıralama: başlangıç ekranındaki hesap kartı
 //   11. Sıralama: sıralama ekranı
-//   12. Olay dinleyicileri (tıklama, klavye)
-//   13. Başlangıç
+//   12. Görev çubuğu: saat, tarih ve kalan süre
+//   13. Olay dinleyicileri (tıklama, klavye)
+//   14. Başlangıç
 //
 // BİR TURUN AKIŞI
 //   turuBaslat → soruyuGoster → saatTiki (saniyede 10 kez) → cevapVer
@@ -39,7 +40,7 @@
 const SEVIYELER = {
   kolay: {
     ad: "Kolay",
-    renk: "var(--k)",          // style.css'te tanımlı renk
+    renk: "var(--kolay-rengi)", // style.css'te tanımlı renk
     sureSaniye: 30,            // her soru için verilen süre
     tabanPuan: 100,            // doğru cevabın süre bonusu ve kombo eklenmeden önceki puanı
     zorlukNoktasi: 1,          // seviye kartında kaç nokta dolu görünsün (1–3)
@@ -47,7 +48,7 @@ const SEVIYELER = {
   },
   orta: {
     ad: "Orta",
-    renk: "var(--o)",
+    renk: "var(--orta-rengi)",
     sureSaniye: 40,
     tabanPuan: 150,
     zorlukNoktasi: 2,
@@ -55,7 +56,7 @@ const SEVIYELER = {
   },
   zor: {
     ad: "Zor",
-    renk: "var(--z)",
+    renk: "var(--zor-rengi)",
     sureSaniye: 50,
     tabanPuan: 200,
     zorlukNoktasi: 3,
@@ -78,8 +79,11 @@ const EN_YUKSEK_KOMBO = 2;        // çarpan en fazla bu olabilir
 const UYARI_SURE_ORANI = 0.4;     // sürenin %40'ı kalınca turuncu uyarı
 const KRITIK_SANIYE = 6;          // son 6 saniyede kırmızı alarm
 
-// Saat kaç milisaniyede bir güncellensin
+// Oyun saati (kalan süre) kaç milisaniyede bir güncellensin
 const SAAT_ARALIGI_MS = 100;
+
+// Görev çubuğundaki gerçek saat kaç milisaniyede bir güncellensin
+const GOREV_CUBUGU_SAATI_ARALIGI_MS = 1000;
 
 // Firebase bu kadar sürede yüklenmezse sıralamayı devre dışı say
 const SIRALAMA_BEKLEME_MS = 10000;
@@ -120,12 +124,17 @@ const sayfa = {
   bitisEkrani: elemanGetir("end"),
   siralamaEkrani: elemanGetir("board"),
 
-  // Üst çubuk (oyun sırasında görünen seviye, can ve puan)
+  // Editörün üstündeki oyun bilgisi şeridi (seviye, can, puan)
   ustBilgi: elemanGetir("hud"),
   seviyeYazisi: elemanGetir("hLevel"),
   canGostergesi: elemanGetir("hLives"),
   puanGostergesi: elemanGetir("hScore"),
+
+  // Görev çubuğu (ekranın en altı)
   sesDugmesi: elemanGetir("mute"),
+  gorevCubuguKalanSure: elemanGetir("gcKalan"),
+  gorevCubuguSaati: elemanGetir("gcSaat"),
+  gorevCubuguTarihi: elemanGetir("gcTarih"),
 
   // Başlangıç ekranı
   hesapKarti: elemanGetir("acct"),
@@ -136,7 +145,6 @@ const sayfa = {
   soruBasligi: elemanGetir("qTitle"),
   komboYazisi: elemanGetir("combo"),
   kodEditoru: elemanGetir("editor"),
-  dosyaAdi: elemanGetir("fname"),
   kalanSaniyeYazisi: elemanGetir("secs"),
   sureCubugu: elemanGetir("tbar"),
   kodSatirlari: elemanGetir("code"),
@@ -160,6 +168,9 @@ const sayfa = {
   donemSekmeleri: elemanGetir("bPeriods"),
   tabloAlani: elemanGetir("bBody"),
   benimSkorumYazisi: elemanGetir("bMe"),
+
+  // Pencerenin kayabilen iç kısmı
+  pencereIcerigi: elemanGetir("pencereIcerigi"),
 
   // siralama.js'yi yükleyen <script> etiketi
   siralamaScripti: elemanGetir("srScript")
@@ -663,7 +674,8 @@ function ekraniGoster(gosterilecekEkran) {
   sayfa.ustBilgi.hidden = !oyunEkranindaMi;
   document.body.classList.toggle("oyunda", oyunEkranindaMi);
   stresTemasiniAyarla(STRES_YOK);
-  window.scrollTo({ top: 0 });
+  // Sayfa kaymıyor, pencerenin içi kayıyor: yeni ekran en baştan görünsün
+  sayfa.pencereIcerigi.scrollTop = 0;
 }
 
 // Süre azaldıkça sayfanın rengini değiştirir. Renkleri style.css belirler,
@@ -712,7 +724,6 @@ function soruyuGoster() {
   stresTemasiniAyarla(STRES_YOK);
 
   sayfa.soruBasligi.textContent = `Soru ${soruNumarasi} / ${oyun.sorular.length}`;
-  sayfa.dosyaAdi.textContent = `soru_${soruNumarasi}.py`;
 
   // Kodun her satırı ayrı bir düğme olarak çiziliyor; tıklanabilmeleri bu sayede
   let satirlarHtml = "";
@@ -763,6 +774,7 @@ function saatTiki() {
   const kalanTamSaniye = Math.ceil(kalan);
 
   sayfa.kalanSaniyeYazisi.textContent = kalanTamSaniye + " sn";
+  sayfa.gorevCubuguKalanSure.textContent = dakikaSaniyeBiciminde(kalanTamSaniye);
   sayfa.sureCubugu.style.width = (kalan / oyun.seviye.sureSaniye * 100) + "%";
 
   const stresSeviyesi = stresSeviyesiniHesapla(kalan);
@@ -1490,7 +1502,32 @@ async function siralamaTablosunuCiz() {
 
 
 // ---------------------------------------------------------------------
-// 12. OLAY DİNLEYİCİLERİ
+// 12. GÖREV ÇUBUĞU: SAAT, TARİH VE KALAN SÜRE
+// Ekranın en altındaki çubuk gerçek bir bilgisayardaki gibi
+// bilgisayarın saatini ve tarihini gösterir. Oyun sırasında yanında
+// kalan süre de görünür (onu saatTiki() günceller; görünürlüğünü CSS
+// body.oyunda sınıfıyla ayarlar).
+// ---------------------------------------------------------------------
+
+// 24 saniyeyi "00:24", 75 saniyeyi "01:15" biçiminde yazar
+function dakikaSaniyeBiciminde(toplamSaniye) {
+  const dakika = Math.floor(toplamSaniye / 60);
+  const saniye = toplamSaniye % 60;
+  // padStart: tek haneli sayının başına 0 ekler (5 → "05")
+  return String(dakika).padStart(2, "0") + ":" + String(saniye).padStart(2, "0");
+}
+
+// Görev çubuğundaki saati ve tarihi şu anki zamana göre yazar
+function gorevCubuguSaatiniGuncelle() {
+  const simdi = new Date();
+  // toLocale...String: tarih ve saati Türkiye'de kullanılan biçimde yazar (21:40, 15.12.2026)
+  sayfa.gorevCubuguSaati.textContent = simdi.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+  sayfa.gorevCubuguTarihi.textContent = simdi.toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit", year: "numeric" });
+}
+
+
+// ---------------------------------------------------------------------
+// 13. OLAY DİNLEYİCİLERİ
 //
 // Not: Her satır ya da kart düğmesine ayrı ayrı dinleyici eklemek yerine,
 // onları içeren kutuya tek bir dinleyici ekliyoruz ve tıklanan şeyi
@@ -1674,7 +1711,7 @@ window.addEventListener("siralama-hazir", () => {
 
 
 // ---------------------------------------------------------------------
-// 13. BAŞLANGIÇ
+// 14. BAŞLANGIÇ
 // ---------------------------------------------------------------------
 
 // Soruları sorular.json'dan yükler. Sayfa çift tıklanarak (file:// ile) açılırsa
@@ -1688,12 +1725,16 @@ async function sorulariYukle() {
     soruHavuzu = await cevap.json();
     seviyeKartlariniCiz();
   } catch (hata) {
-    sayfa.seviyeListesi.innerHTML = '<p style="grid-column:1/-1;color:var(--red);font-weight:800">Sorular yüklenemedi. sorular.json dosyasının index.html ile aynı klasörde olduğundan ve sayfanın bir sunucu üzerinden açıldığından emin ol.</p>';
+    sayfa.seviyeListesi.innerHTML = '<p style="grid-column:1/-1;color:var(--acik-kirmizi);font-weight:800">Sorular yüklenemedi. sorular.json dosyasının index.html ile aynı klasörde olduğundan ve sayfanın bir sunucu üzerinden açıldığından emin ol.</p>';
   }
 }
 
 sesDugmesiniGuncelle();
 hesapKartiniCiz();
 sorulariYukle();
+
+// Görev çubuğu saatini hemen göster, sonra her saniye güncelle
+gorevCubuguSaatiniGuncelle();
+setInterval(gorevCubuguSaatiniGuncelle, GOREV_CUBUGU_SAATI_ARALIGI_MS);
 
 }

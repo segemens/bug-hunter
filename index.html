@@ -33,136 +33,260 @@
 </head>
 
 <body>
-  <div class="wrap">
 
-    <header class="top">
-      <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true">
-          <use href="#bug" />
-        </svg><span class="bt">Bug Hunter</span></div>
-      <div class="right">
-        <div class="hud" id="hud" hidden><span id="hLevel"></span><span class="lives" id="hLives"
-            aria-label="Kalan can"></span><span id="hScore">0 puan</span></div>
-        <button class="mute" id="mute" aria-label="Sesi kapat" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
-            <path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" />
-            <path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" />
-          </svg>
-        </button>
-      </div>
-    </header>
-    <div class="vignette" aria-hidden="true"></div>
+  <!--
+    SAYFANIN YAPISI ("BugOS" masaüstü)
+      .masaustu      → arkadaki süsler: duvar kâğıdındaki böcek, masaüstü simgeleri, terminal (tıklanmaz)
+      .pencere       → Bug Hunter uygulama penceresi; dört ekran (start, play, end, board) bunun içinde
+      .gorev-cubugu  → en alttaki çubuk: kalan süre, ses düğmesi, saat ve tarih
+  -->
 
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <defs>
-        <radialGradient id="shell" cx="35%" cy="30%" r="80%">
-          <stop offset="0" stop-color="#ff7a5c" />
-          <stop offset=".55" stop-color="#e8402c" />
-          <stop offset="1" stop-color="#a81e14" />
-        </radialGradient>
-        <g id="bug">
-          <g stroke="#1c1a21" stroke-width="5" stroke-linecap="round" fill="none">
-            <path d="M30 45 L14 38M28 60 L11 62M32 74 L18 86M70 45 L86 38M72 60 L89 62M68 74 L82 86" />
-            <path d="M42 18 Q36 6 28 6M58 18 Q64 6 72 6" />
-          </g>
-          <circle cx="50" cy="25" r="14" fill="#1c1a21" />
-          <ellipse cx="50" cy="60" rx="30" ry="33" fill="url(#shell)" />
-          <path d="M50 28 V93" stroke="#1c1a21" stroke-width="3" />
-          <g fill="#1c1a21">
-            <circle cx="37" cy="48" r="6" />
-            <circle cx="63" cy="48" r="6" />
-            <circle cx="34" cy="68" r="5" />
-            <circle cx="66" cy="68" r="5" />
-            <circle cx="44" cy="83" r="4" />
-            <circle cx="56" cy="83" r="4" />
-          </g>
-          <ellipse cx="38" cy="38" rx="7" ry="4" fill="#fff" opacity=".45" transform="rotate(-30 38 38)" />
-          <circle cx="44" cy="22" r="3" fill="#fff" />
-          <circle cx="56" cy="22" r="3" fill="#fff" />
+  <!-- Uğur böceği çizimi: sayfanın her yerinde <use href="#bug"> ile tekrar kullanılıyor -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="shell" cx="35%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#ff7a5c" />
+        <stop offset=".55" stop-color="#e8402c" />
+        <stop offset="1" stop-color="#a81e14" />
+      </radialGradient>
+      <g id="bug">
+        <g stroke="#1c1a21" stroke-width="5" stroke-linecap="round" fill="none">
+          <path d="M30 45 L14 38M28 60 L11 62M32 74 L18 86M70 45 L86 38M72 60 L89 62M68 74 L82 86" />
+          <path d="M42 18 Q36 6 28 6M58 18 Q64 6 72 6" />
         </g>
-      </defs>
+        <circle cx="50" cy="25" r="14" fill="#1c1a21" />
+        <ellipse cx="50" cy="60" rx="30" ry="33" fill="url(#shell)" />
+        <path d="M50 28 V93" stroke="#1c1a21" stroke-width="3" />
+        <g fill="#1c1a21">
+          <circle cx="37" cy="48" r="6" />
+          <circle cx="63" cy="48" r="6" />
+          <circle cx="34" cy="68" r="5" />
+          <circle cx="66" cy="68" r="5" />
+          <circle cx="44" cy="83" r="4" />
+          <circle cx="56" cy="83" r="4" />
+        </g>
+        <ellipse cx="38" cy="38" rx="7" ry="4" fill="#fff" opacity=".45" transform="rotate(-30 38 38)" />
+        <circle cx="44" cy="22" r="3" fill="#fff" />
+        <circle cx="56" cy="22" r="3" fill="#fff" />
+      </g>
+      <!-- Koyu zeminde görünsün diye başı açık renk, küçük böcek (pencere ve görev çubuğu için) -->
+      <g id="kucukBocek">
+        <circle cx="50" cy="25" r="14" fill="#ebe7f0" />
+        <ellipse cx="50" cy="60" rx="30" ry="33" fill="#e8402c" />
+        <circle cx="38" cy="52" r="6" fill="#1c1a21" />
+        <circle cx="62" cy="52" r="6" fill="#1c1a21" />
+        <circle cx="50" cy="76" r="6" fill="#1c1a21" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- MASAÜSTÜ SÜSLERİ (yalnızca görüntü; ekran okuyucular atlar) -->
+  <div class="masaustu" aria-hidden="true">
+    <svg class="duvar-bocegi" viewBox="0 0 100 100">
+      <g stroke="#f1eef4" stroke-width="4" stroke-linecap="round" fill="none">
+        <path d="M30 45 L14 38M28 60 L11 62M32 74 L18 86M70 45 L86 38M72 60 L89 62M68 74 L82 86" />
+        <path d="M42 18 Q36 6 28 6M58 18 Q64 6 72 6" />
+        <circle cx="50" cy="25" r="14" />
+        <ellipse cx="50" cy="60" rx="30" ry="33" />
+        <path d="M50 28 V93" />
+      </g>
     </svg>
 
-    <!-- BAŞLANGIÇ -->
-    <section id="start">
-      <div class="hero">
-        <div>
-          <h1>Hatayı bul, böceği yakala</h1>
-          <p>Her ekranda kısa bir Python kodu var ve içinde tam olarak bir hata saklanıyor. Süre bitmeden hatalı satıra
-            tıkla.</p>
+    <ul class="simgeler">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f2a71b" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M3 6.5a1.5 1.5 0 0 1 1.5-1.5h4.2l2 2.2h8.8A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" />
+        </svg>
+        <span>böcekler</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7cc6ff" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M6 3h8l4 4v14H6z" />
+          <path d="M14 3v4h4" />
+          <path d="M9 13l-1.5 1.5L9 16M15 13l1.5 1.5L15 16" stroke-linecap="round" />
+        </svg>
+        <span>odev.py</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f1eef4" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M6 3h8l4 4v14H6z" />
+          <path d="M9 11h6M9 14h6M9 17h4" stroke-linecap="round" />
+        </svg>
+        <span>notlar.txt</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#a59fae" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" />
+        </svg>
+        <span>Çöp Kutusu</span>
+      </li>
+    </ul>
+
+    <div class="arka-pencere">
+      <div class="arka-pencere-cubugu">terminal</div>
+      <pre>$ python odev.py
+Traceback (most recent call last):
+  File "odev.py", line 3
+<span class="terminal-hata">SyntaxError: expected ':'</span>
+$ █</pre>
+    </div>
+  </div>
+
+  <!-- UYGULAMA PENCERESİ -->
+  <main class="pencere">
+    <header class="pencere-cubugu">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <use href="#kucukBocek" />
+      </svg>
+      <span class="pencere-adi">Bug Hunter</span>
+      <span class="pencere-alt-adi">— Hatayı bul, böceği yakala</span>
+    </header>
+
+    <div class="wrap" id="pencereIcerigi">
+
+      <!-- BAŞLANGIÇ -->
+      <section id="start">
+        <div class="hero">
+          <div>
+            <h1>Hatayı bul, böceği yakala</h1>
+            <p>Her ekranda kısa bir Python kodu var ve içinde tam olarak bir hata saklanıyor. Süre bitmeden hatalı satıra
+              tıkla.</p>
+          </div>
+          <div class="mascot" aria-hidden="true">
+            <div class="glass"></div><svg viewBox="0 0 100 100">
+              <use href="#bug" />
+            </svg>
+            <div class="handle"></div>
+          </div>
         </div>
-        <div class="mascot" aria-hidden="true">
-          <div class="glass"></div><svg viewBox="0 0 100 100">
+        <div class="acct" id="acct" aria-live="polite"></div>
+        <h2 class="bolum-basligi">Zorluk seç</h2>
+        <div class="levels" id="levels"></div>
+        <button class="btn ghost boardbtn" id="openBoard">Sıralamayı gör</button>
+        <p class="rules"><b>Kurallar:</b> Her turda 8 soru ve 3 canın var. Yanlış satıra tıklarsan ya da süre biterse bir
+          can gider. Erken bulursan bonus puan alırsın, arka arkaya doğru cevaplar kombo çarpanını büyütür. İpucu: 1–9
+          tuşlarıyla da satır seçebilirsin.</p>
+      </section>
+
+      <!-- OYUN: pencerenin tamamı kod editörü olur -->
+      <section id="play" hidden>
+        <div class="editor" id="editor">
+          <!-- Oyun bilgisi şeridi: seviye, soru, can, puan, kombo, kalan saniye -->
+          <div class="hud" id="hud" hidden>
+            <span id="hLevel"></span>
+            <span id="qTitle"></span>
+            <span class="lives" id="hLives" aria-label="Kalan can"></span>
+            <span id="hScore">0 puan</span>
+            <span class="combo" id="combo"></span>
+            <span class="hurry" aria-hidden="true">Süre bitiyor!</span>
+            <span class="secs" id="secs"></span>
+          </div>
+          <div class="timer">
+            <div id="tbar"></div>
+          </div>
+          <div class="code" id="code" role="group" aria-label="Kod satırları"></div>
+        </div>
+
+        <!-- Cevaptan sonra açılan bildirim penceresi -->
+        <div class="fb" id="fb" hidden aria-live="polite">
+          <div class="bildirim-cubugu">
+            <svg class="bildirim-dogru" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+            <svg class="bildirim-yanlis" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+              stroke-width="2.4" stroke-linecap="round">
+              <path d="M7 7l10 10M17 7L7 17" />
+            </svg>
+            Bug Hunter · bildirim
+          </div>
+          <div class="bildirim-icerik">
+            <div class="txt">
+              <h3 id="fbTitle"></h3>
+              <p id="fbText"></p>
+            </div>
+            <button class="btn" id="next">Sonraki</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BİTİŞ: tur raporu -->
+      <section id="end" class="end" hidden>
+        <div class="rapor-bocegi" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
             <use href="#bug" />
           </svg>
-          <div class="handle"></div>
         </div>
-      </div>
-      <div class="acct" id="acct" aria-live="polite"></div>
-      <h2 style="font-size:22px;margin-bottom:14px">Zorluk seç</h2>
-      <div class="levels" id="levels"></div>
-      <button class="btn ghost boardbtn" id="openBoard">Sıralamayı gör</button>
-      <p class="rules"><b>Kurallar:</b> Her turda 8 soru ve 3 canın var. Yanlış satıra tıklarsan ya da süre biterse bir
-        can gider. Erken bulursan bonus puan alırsın, arka arkaya doğru cevaplar kombo çarpanını büyütür. İpucu: 1–9
-        tuşlarıyla da satır seçebilirsin.</p>
-    </section>
+        <h2 id="eTitle"></h2>
+        <div class="big" id="eScore"></div>
+        <p class="sub" id="eSub"></p>
+        <div class="share" id="eShare"></div>
+        <div class="lb" id="lb" aria-live="polite"></div>
+        <div class="acts">
+          <button class="btn" id="again">Tekrar oyna</button>
+          <button class="btn ghost" id="menu">Seviye değiştir</button>
+        </div>
+      </section>
 
-    <!-- OYUN -->
-    <section id="play" hidden>
-      <div class="qhead">
-        <h2 id="qTitle"></h2><span class="hurry" aria-hidden="true">Süre bitiyor!</span><span class="combo"
-          id="combo"></span>
-      </div>
-      <div class="editor" id="editor">
-        <div class="bar"><i></i><i></i><i></i><span id="fname">hata.py</span><span class="secs" id="secs"></span></div>
-        <div class="timer">
-          <div id="tbar"></div>
+      <!-- SIRALAMA -->
+      <section id="board" hidden>
+        <div class="bhead">
+          <h2>Sıralama</h2><button class="btn ghost" id="closeBoard">Geri dön</button>
         </div>
-        <div class="code" id="code" role="group" aria-label="Kod satırları"></div>
-      </div>
-      <div class="fb" id="fb" hidden aria-live="polite">
-        <div class="txt">
-          <h3 id="fbTitle"></h3>
-          <p id="fbText"></p>
+        <div class="tabs" id="bLevels" role="tablist" aria-label="Seviye">
+          <button role="tab" data-s="kolay">Kolay</button><button role="tab" data-s="orta">Orta</button><button role="tab"
+            data-s="zor">Zor</button>
         </div>
-        <button class="btn" id="next">Sonraki</button>
-      </div>
-    </section>
+        <div class="tabs small" id="bPeriods" role="tablist" aria-label="Dönem">
+          <button role="tab" data-d="hafta">Bu hafta</button><button role="tab" data-d="tum">Tüm zamanlar</button>
+        </div>
+        <div id="bBody" class="bbody"></div>
+        <p class="me" id="bMe"></p>
+      </section>
+    </div>
+  </main>
 
-    <!-- BİTİŞ -->
-    <section id="end" class="end" hidden>
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <use href="#bug" />
+  <!-- GÖREV ÇUBUĞU -->
+  <footer class="gorev-cubugu">
+    <div class="bugos" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <use href="#kucukBocek" />
       </svg>
-      <h2 id="eTitle"></h2>
-      <div class="big" id="eScore"></div>
-      <p class="sub" id="eSub"></p>
-      <div class="share" id="eShare"></div>
-      <div class="lb" id="lb" aria-live="polite"></div>
-      <div class="acts">
-        <button class="btn" id="again">Tekrar oyna</button>
-        <button class="btn ghost" id="menu">Seviye değiştir</button>
-      </div>
-    </section>
+      <span>BugOS</span>
+    </div>
+    <div class="ayrac" aria-hidden="true"></div>
+    <div class="acik-program" aria-hidden="true">Bug Hunter</div>
 
-    <!-- SIRALAMA -->
-    <section id="board" hidden>
-      <div class="bhead">
-        <h2>Sıralama</h2><button class="btn ghost" id="closeBoard">Geri dön</button>
+    <div class="gorev-cubugu-sag">
+      <!-- Yalnızca oyun sırasında görünür (body.oyunda) -->
+      <div class="kalan-sure">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <circle cx="12" cy="13" r="8" />
+          <path d="M12 9v4l2.5 2.5M9.5 2.5h5" />
+        </svg>
+        <div>
+          <div class="kalan-sure-degeri" id="gcKalan">00:00</div>
+          <div class="kalan-sure-etiketi">kalan süre</div>
+        </div>
       </div>
-      <div class="tabs" id="bLevels" role="tablist" aria-label="Seviye">
-        <button role="tab" data-s="kolay">Kolay</button><button role="tab" data-s="orta">Orta</button><button role="tab"
-          data-s="zor">Zor</button>
+
+      <button class="mute" id="mute" aria-label="Sesi kapat" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+          <path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" />
+          <path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="saat-tarih">
+        <div class="saat" id="gcSaat"></div>
+        <div class="tarih" id="gcTarih"></div>
       </div>
-      <div class="tabs small" id="bPeriods" role="tablist" aria-label="Dönem">
-        <button role="tab" data-d="hafta">Bu hafta</button><button role="tab" data-d="tum">Tüm zamanlar</button>
-      </div>
-      <div id="bBody" class="bbody"></div>
-      <p class="me" id="bMe"></p>
-    </section>
-  </div>
+    </div>
+  </footer>
 
   <script type="module" src="siralama.js" id="srScript"></script>
   <script src="oyun.js"></script>
